@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Resource{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-white">
+                <h3 class="mb-0">
+                    <i class="bi bi-pencil"></i>
+                    Edit Resource
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.resource_name.label(class="form-label") }}
+                        {{ form.resource_name(class="form-control") }}
+                        {% if form.resource_name.errors %}
+                            <div class="text-danger">{{ form.resource_name.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.resource_type.label(class="form-label") }}
+                        {{ form.resource_type(class="form-control") }}
+                        {% if form.resource_type.errors %}
+                            <div class="text-danger">{{ form.resource_type.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-warning") }}
+                        <a href="{{ url_for('resources') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

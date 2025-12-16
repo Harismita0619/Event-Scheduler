@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Resource Allocations{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-link"></i> Resource Allocations</h2>
+    <div>
+        <a href="{{ url_for('add_allocation') }}" class="btn btn-warning me-2">
+            <i class="bi bi-plus-circle"></i> New Allocation
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-warning text-white">
+        <h5 class="mb-0">All Resource Allocations</h5>
+    </div>
+    <div class="card-body">
+        {% if allocations %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Resource</th>
+                        <th>Resource Type</th>
+                        <th>Quantity</th>
+                        <th>Event Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for allocation in allocations %}
+                    <tr>
+                        <td>
+                            <strong>{{ allocation.event.title }}</strong><br>
+                            <small class="text-muted">{{ allocation.event.description[:30] }}...</small>
+                        </td>
+                        <td>
+                            <span class="badge 
+                                {% if allocation.resource.resource_type == 'room' %}bg-primary
+                                {% elif allocation.resource.resource_type == 'instructor' %}bg-success
+                                {% elif allocation.resource.resource_type == 'equipment' %}bg-warning
+                                {% else %}bg-secondary{% endif %}">
+                                {{ allocation.resource.resource_name }}
+                            </span>
+                        </td>
+                        <td>{{ allocation.resource.resource_type|title }}</td>
+                        <td>{{ allocation.quantity }}</td>
+                        <td>
+                            {{ allocation.event.start_time.strftime('%Y-%m-%d %H:%M') }}<br>
+                            <small>to {{ allocation.event.end_time.strftime('%H:%M') }}</small>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('edit_allocation', allocation_id=allocation.allocation_id) }}" 
+                               class="btn btn-sm btn-warning me-1">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <a href="{{ url_for('delete_allocation', allocation_id=allocation.allocation_id) }}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Remove this allocation?')">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No allocations found. Create your first allocation!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
